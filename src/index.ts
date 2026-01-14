@@ -1,1 +1,4 @@
-console.log("Hello Ralph\!");
+import Calculator = require('./calculator');
+
+// Re-export Calculator class and CalculationRecord type
+export = Calculator;

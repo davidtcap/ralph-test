@@ -3,12 +3,17 @@ import fs = require('node:fs/promises');
 /**
  * Record of a single calculation
  */
-interface CalculationRecord {
-  timestamp: Date;
-  operation: string;
-  operands: number[];
-  result: number;
+declare namespace Calculator {
+  interface CalculationRecord {
+    timestamp: Date;
+    operation: string;
+    operands: number[];
+    result: number;
+  }
 }
+
+// Internal alias for cleaner code within the module
+type CalculationRecord = Calculator.CalculationRecord;
 
 /**
  * Serialized record for JSON persistence (timestamp as ISO string)
